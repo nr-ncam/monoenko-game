@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://byw3mnfoipehd"]
+
+[ext_resource type="Texture2D" uid="uid://dtoy0cra4ypir" path="res://ассеты/текстуры/карточка144.png" id="1_7l4yg"]
+[ext_resource type="Script" uid="uid://xc328wgb8k66" path="res://скрипты/card.gd" id="1_f7a82"]
+[ext_resource type="Theme" uid="uid://dpqsotdtj6cdw" path="res://ресурсы/темы/тем_базатекст.res" id="2_kxv1m"]
+[ext_resource type="FontFile" uid="uid://b1t4rstk5syw" path="res://ассеты/шрифты/ElowenCaps.otf" id="3_3qk4v"]
+[ext_resource type="FontFile" uid="uid://c71ahhfo6rdtj" path="res://ассеты/шрифты/пиксельный.ttf" id="4_f7a82"]
+
+[sub_resource type="Animation" id="Animation_bt8ip"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Текстура:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.19394687, 0.19394687, 0.19394687, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Текст:theme_override_colors/default_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Текст:theme_override_fonts/normal_font")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_f7a82")]
+}
+
+[sub_resource type="Animation" id="Animation_xej68"]
+resource_name = "card_slideIn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.99999994),
+"transitions": PackedFloat32Array(0.32, 1),
+"update": 0,
+"values": [1280.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Текстура:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Текст:theme_override_colors/default_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Текст:theme_override_fonts/normal_font")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_3qk4v")]
+}
+
+[sub_resource type="Animation" id="Animation_1qp4d"]
+resource_name = "card_slideOut"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(3.249004, 1),
+"update": 0,
+"values": [0.0, -1280.0]
+}
+
+[sub_resource type="Animation" id="Animation_uldys"]
+resource_name = "card_turnOver"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Текстура:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.99999994),
+"transitions": PackedFloat32Array(-2.5, 1),
+"update": 0,
+"values": [1.0, -1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Текстура:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(0.19394687, 0.19394687, 0.19394687, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Текст:scale:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(2.5, 0.4, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Текст:theme_override_colors/default_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [null, Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Текст:theme_override_fonts/normal_font")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_3qk4v"), ExtResource("4_f7a82")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bt8ip"]
+_data = {
+&"RESET": SubResource("Animation_bt8ip"),
+&"card_slideIn": SubResource("Animation_xej68"),
+&"card_slideOut": SubResource("Animation_1qp4d"),
+&"card_turnOver": SubResource("Animation_uldys")
+}
+
+[node name="Карточка" type="Control" unique_id=668840747 node_paths=PackedStringArray("card_text", "anim")]
+custom_minimum_size = Vector2(500, 220)
+layout_mode = 3
+anchors_preset = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1280)
+script = ExtResource("1_f7a82")
+card_text = NodePath("Текст")
+anim = NodePath("AnimationPlayer")
+
+[node name="Текстура" type="NinePatchRect" parent="." unique_id=1102582768]
+modulate = Color(0.19394687, 0.19394687, 0.19394687, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(-1, 1)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_position = Vector2(0, 1280)
+texture = ExtResource("1_7l4yg")
+patch_margin_left = 48
+patch_margin_top = 48
+patch_margin_right = 48
+patch_margin_bottom = 48
+
+[node name="Текст" type="RichTextLabel" parent="." unique_id=1708813743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("2_kxv1m")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("4_f7a82")
+text = "слОво"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1236799108]
+libraries/ = SubResource("AnimationLibrary_bt8ip")
+autoplay = &"card_slideIn"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_anim_finish"]
+[connection signal="animation_started" from="AnimationPlayer" to="." method="_anim_start"]

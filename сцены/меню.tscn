@@ -1,0 +1,275 @@
+[gd_scene format=3 uid="uid://crej6n8k251br"]
+
+[ext_resource type="Script" uid="uid://dvuoa545gvr0k" path="res://скрипты/menu.gd" id="1_r04lu"]
+[ext_resource type="FontFile" uid="uid://b1t4rstk5syw" path="res://ассеты/шрифты/ElowenCaps.otf" id="1_rs2gu"]
+[ext_resource type="FontFile" uid="uid://c71ahhfo6rdtj" path="res://ассеты/шрифты/пиксельный.ttf" id="2_shm7d"]
+
+[sub_resource type="Animation" id="Animation_otnu0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:offset:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_fmije"]
+resource_name = "cam_trans"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:offset:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.3),
+"transitions": PackedFloat32Array(-2, 3.363585, 1),
+"update": 0,
+"values": [0.0, -50.0, 1280.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.4333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"trans_to_gameplay"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w8v1t"]
+_data = {
+&"RESET": SubResource("Animation_otnu0"),
+&"cam_trans": SubResource("Animation_fmije")
+}
+
+[sub_resource type="Animation" id="Animation_rs2gu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/CenterContainer/VBoxContainer/LogoContainer/Лого:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 400)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/CenterContainer/VBoxContainer/LogoContainer/Лого:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -1280)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/CenterContainer/VBoxContainer/LogoContainer/Лого:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_shm7d"]
+resource_name = "logo_slidein"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/CenterContainer/VBoxContainer/LogoContainer/Лого:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8333333, 1),
+"transitions": PackedFloat32Array(0.5946035, 1.9318731, 0.35355338),
+"update": 0,
+"values": [Vector2(0, -1280), Vector2(0, 5), Vector2(0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("НажмиАним")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"pressPlay_flicker", -1, 1.0, false],
+"method": &"play"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/CenterContainer/VBoxContainer/LogoContainer/Лого:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/CenterContainer/VBoxContainer/LogoContainer/Лого:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r04lu"]
+_data = {
+&"RESET": SubResource("Animation_rs2gu"),
+&"logo_slidein": SubResource("Animation_shm7d")
+}
+
+[sub_resource type="Animation" id="Animation_j2231"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/CenterContainer/VBoxContainer/PressPlayContainer/НажмиИграть:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hysua"]
+resource_name = "default_bs"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/CenterContainer/VBoxContainer/PressPlayContainer/НажмиИграть:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_r04lu"]
+resource_name = "pressPlay_flicker"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/CenterContainer/VBoxContainer/PressPlayContainer/НажмиИграть:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j2231"]
+_data = {
+&"RESET": SubResource("Animation_j2231"),
+&"default_bs": SubResource("Animation_hysua"),
+&"pressPlay_flicker": SubResource("Animation_r04lu")
+}
+
+[node name="Меню" type="Node2D" unique_id=1754807248 node_paths=PackedStringArray("trans_anim")]
+script = ExtResource("1_r04lu")
+trans_anim = NodePath("КамераПереход")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1684901013]
+follow_viewport_enabled = true
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=1680163516]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CenterContainer" unique_id=1579930148]
+custom_minimum_size = Vector2(720, 1280)
+layout_mode = 2
+alignment = 1
+
+[node name="LogoContainer" type="MarginContainer" parent="CanvasLayer/CenterContainer/VBoxContainer" unique_id=1727232582]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+
+[node name="Лого" type="RichTextLabel" parent="CanvasLayer/CenterContainer/VBoxContainer/LogoContainer" unique_id=1459305202]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -1280)
+theme_override_fonts/normal_font = ExtResource("1_rs2gu")
+theme_override_font_sizes/normal_font_size = 112
+text = "Повторение ударений"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PressPlayContainer" type="MarginContainer" parent="CanvasLayer/CenterContainer/VBoxContainer" unique_id=1809540569]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_constants/margin_left = 67
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 67
+
+[node name="НажмиИграть" type="RichTextLabel" parent="CanvasLayer/CenterContainer/VBoxContainer/PressPlayContainer" unique_id=559387143]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_shm7d")
+theme_override_font_sizes/normal_font_size = 42
+text = "Нажми на экран чтобы играть"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2132065622]
+anchor_mode = 0
+
+[node name="КамераПереход" type="AnimationPlayer" parent="." unique_id=791842147]
+libraries/ = SubResource("AnimationLibrary_w8v1t")
+
+[node name="ЛогоАним" type="AnimationPlayer" parent="." unique_id=945950600]
+libraries/ = SubResource("AnimationLibrary_r04lu")
+autoplay = &"logo_slidein"
+
+[node name="НажмиАним" type="AnimationPlayer" parent="." unique_id=1840566777]
+libraries/ = SubResource("AnimationLibrary_j2231")
+autoplay = &"default_bs"

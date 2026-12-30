@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://c2hlkegjifcl0"]
+
+[ext_resource type="Script" uid="uid://brd15hwcy2h77" path="res://скрипты/gameplay.gd" id="1_bt8ip"]
+[ext_resource type="PackedScene" uid="uid://byw3mnfoipehd" path="res://объекты/карточка.tscn" id="2_xej68"]
+[ext_resource type="Texture2D" uid="uid://uhys0gf7wrnh" path="res://ассеты/текстуры/backArrow.png" id="3_bt8ip"]
+[ext_resource type="Texture2D" uid="uid://dci52gk610cxg" path="res://ассеты/текстуры/backArrow_pressed.png" id="4_uldys"]
+
+[sub_resource type="Animation" id="Animation_uldys"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:offset:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_bt8ip"]
+resource_name = "cam_transOut"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:offset:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.3),
+"transitions": PackedFloat32Array(-2, 4.924576, 1),
+"update": 0,
+"values": [0.0, 40.0, -1280.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.4666667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"trans_to_menu"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uldys"]
+_data = {
+&"RESET": SubResource("Animation_uldys"),
+&"cam_transOut": SubResource("Animation_bt8ip")
+}
+
+[sub_resource type="Animation" id="Animation_1qp4d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/CenterContainer/VFlowContainer/MarginContainer/TextureButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5l37c"]
+resource_name = "arrow_appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/CenterContainer/VFlowContainer/MarginContainer/TextureButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wn682"]
+_data = {
+&"RESET": SubResource("Animation_1qp4d"),
+&"arrow_appear": SubResource("Animation_5l37c")
+}
+
+[node name="Геймплей" type="Node2D" unique_id=10985876 node_paths=PackedStringArray("card_container", "back_butt", "cam_trans_anim")]
+script = ExtResource("1_bt8ip")
+card_scene = ExtResource("2_xej68")
+card_container = NodePath("CanvasLayer/CenterContainer/MarginContainer/КонтейнерКарточек")
+back_butt = NodePath("CanvasLayer/CenterContainer/VFlowContainer/MarginContainer/TextureButton")
+cam_trans_anim = NodePath("КамераПереход")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=174447165]
+follow_viewport_enabled = true
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=1003697732]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/CenterContainer" unique_id=421717928]
+custom_minimum_size = Vector2(720, 1280)
+layout_mode = 2
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_right = 72
+
+[node name="КонтейнерКарточек" type="VBoxContainer" parent="CanvasLayer/CenterContainer/MarginContainer" unique_id=2036440060]
+layout_mode = 2
+alignment = 1
+
+[node name="VFlowContainer" type="VFlowContainer" parent="CanvasLayer/CenterContainer" unique_id=632179390]
+custom_minimum_size = Vector2(720, 1281)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/CenterContainer/VFlowContainer" unique_id=1004029045]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/CenterContainer/VFlowContainer/MarginContainer" unique_id=1627143176]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(4, 4)
+offset_transform_pivot_ratio = Vector2(0, 0)
+texture_normal = ExtResource("3_bt8ip")
+texture_pressed = ExtResource("4_uldys")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=89043923]
+anchor_mode = 0
+
+[node name="КамераПереход" type="AnimationPlayer" parent="." unique_id=2051291715]
+libraries/ = SubResource("AnimationLibrary_uldys")
+
+[node name="СтрелочкаПоявись" type="AnimationPlayer" parent="." unique_id=1269779382]
+libraries/ = SubResource("AnimationLibrary_wn682")
+autoplay = &"arrow_appear"
+
+[connection signal="pressed" from="CanvasLayer/CenterContainer/VFlowContainer/MarginContainer/TextureButton" to="." method="_back_butt_press"]
